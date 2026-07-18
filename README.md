@@ -1,6 +1,6 @@
 # Personal Enterprise Lab
 
-**A production grade, self hosted Kubernetes platform running on bare metal, serving the public internet with zero open ports.**
+**A production grade, self hosted Kubernetes platform on my own enterprise hardware, serving the public internet with zero open ports.**
 
 This is not a hobby rack. It runs real workloads for real users: an isolated Kubernetes cluster anyone can provision from their browser, a self hosted AI assistant, and the DevSecOps tooling that keeps it all hardened and compliant. The same patterns I apply to enterprise infrastructure, owned end to end, on hardware I can put my hands on.
 
@@ -36,10 +36,14 @@ flowchart TD
 
 | Node | Role | CPU | Memory | Storage | Notes |
 |---|---|---|---|---|---|
-| Control / platform node | k3s server, ingress, SSO, provisioning | 24 cores | 141 GB | 4 TB | bare metal, always on |
-| GPU node ("Cookie") | Self hosted AI inference | 24 cores | 141 GB | 4 TB | RTX 5070, off cluster |
+| Dell PowerEdge 1 | Proxmox VE host, runs the k3s platform VM | 2x Intel Xeon L5640 (12C/24T) | 142 GB | 1.8 TB hardware RAID (PERC H700) | dual socket, always on |
+| Dell PowerEdge 2 | Proxmox VE host | 2x Intel Xeon X5570 (8C/16T) | 118 GB | 2x 2 TB mirrored | dual socket |
+| Dell PowerEdge 3 | Proxmox VE host | 2x Intel Xeon L5630 (8C/16T) | 47 GB | 2 TB hardware RAID (PERC 6/i) | dual socket, standalone |
+| GPU workstation ("Cookie") | Self hosted AI inference | Intel Core i7 14700KF (20C/28T) | 64 GB | 16 TB | GeForce RTX 5070, off cluster |
 
-Specs are per server.
+**Lab totals: 7 CPUs across 6 Xeon sockets plus one desktop chip, 84 logical processors, roughly 370 GB of RAM, and about 22 TB of usable storage (close to 30 TB raw before mirroring).** Every rack drive sits behind RAID mirroring, so a disk failure is an inconvenience rather than a disaster.
+
+The k3s platform itself runs as a Rocky Linux 9 VM (14 vCPU, 64 GB) on the Proxmox cluster.
 
 ---
 
@@ -55,7 +59,8 @@ Specs are per server.
 | Dashboards | Headlamp, provisioned per user |
 | Self hosted AI | Ollama and Open WebUI, GPU accelerated |
 | Compliance | KubeSTIG, DISA Kubernetes STIG scanning to CKL |
-| Operating system | Linux, bare metal |
+| Virtualization | Proxmox VE cluster on Dell PowerEdge |
+| Operating system | Rocky Linux, RHEL family |
 
 ---
 
