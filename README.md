@@ -4,7 +4,7 @@
 
 This is not a hobby rack. It runs real workloads for real users: an isolated Kubernetes cluster anyone can provision from their browser, a self hosted AI assistant, and the DevSecOps tooling that keeps it all hardened and compliant. The same patterns I apply to enterprise infrastructure, owned end to end, on hardware I can put my hands on.
 
-![The Personal Enterprise Lab server rack](assets/Personal-Enterprise-Servers.jpg)
+![The Personal Enterprise Lab rack, three Dell PowerEdge servers, Cisco and Netgear switching, and the RGB GPU workstation](assets/Home-Lab.jpg)
 
 ---
 
